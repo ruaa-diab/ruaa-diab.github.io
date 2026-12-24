@@ -1,0 +1,28 @@
+@font-face { font-family: "Bricolage Grotesque"; src: url(fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --purple: #5a189a;
+  --ink: #1f1128;
+  --paper: #fdfafd;
+  /* the accent, #c2185b, is saved for the email button */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.25rem/1.5 "Source Sans 3", system-ui, sans-serif;
+}
+
+main { width: min(44rem, 100%); margin: 0 auto; padding: 2rem 1.5rem; }
+
+.name, h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; }
+.name { margin: 0; color: var(--purple); }
+h1 { margin: 0.5rem 0 1rem; font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; }
+a { color: var(--purple); }
