@@ -27,10 +27,9 @@
       <p>Exalt gave me a spec for a clinic booking platform. Patients book doctors, doctors manage their slots and records, and admins run the rest. The one part that can't go wrong is booking: if two patients get the same slot, a real person shows up for an appointment that isn't theirs.</p>
       <h3>What I did</h3>
       <p>I built it in Spring Boot: 42 endpoints, JWT login, and 3 roles with 20 permissions. Core data lives in PostgreSQL and medical records in MongoDB, which was part of Exalt's spec. I cached data that gets read a lot, like doctor lists, wrote JUnit and Mockito tests, and load-tested it with JMeter.</p>
-      <p>Going back over the booking code later, I saw that the double-booking check was two steps: look up the slot, then save. That's fine when one person books at a time. When two requests land at the same moment, both can see the slot as free and both get saved.</p>
-      <p>So I wrote a test that sends 50 bookings for the same doctor, date and time at once, against a real PostgreSQL. Then I added a unique constraint, so the database itself refuses the second booking.</p>
+      <p>Two patients can press Book at the same moment, so the database has the last word. A unique constraint on doctor, date and time lets one booking in and refuses the second. A test sends 50 bookings for the same slot at once, against a real PostgreSQL.</p>
       <h3>What came of it</h3>
-      <p>One booking gets in, and the other 49 patients get a clear "slot already taken" instead of a silent duplicate. Next time I'd write the concurrency test before the feature, not after. JMeter alone didn't catch this.</p>
+      <p>One booking gets in, and the other 49 patients get a clear "slot already taken".</p>
     </article>
 
     <article>
@@ -40,9 +39,9 @@
       <p>A car rental company needs more than a booking form. Customers book cars, field employees inspect them at pickup and return, managers watch revenue, and admins manage everything. And the same car can't be rented to two people for the same days.</p>
       <h3>What I did</h3>
       <p>A Spring Boot and PostgreSQL backend with 96 endpoints, and a 39-screen Flutter app for four kinds of users. Bookings check availability and block overlapping dates, prices are calculated automatically, a scheduled job updates booking statuses every night, and employees upload photos during inspections.</p>
-      <h3>What went wrong, and the fix</h3>
-      <p>The overlap check had the same gap as the healthcare app: it checked, then saved. In a test with 50 customers booking the last car together, 7 of them got it. A unique constraint doesn't work here, because bookings are date ranges and a company can own five of the same car. So the backend locks the car's row while it checks and saves. Now one customer gets the car and 49 are refused.</p>
-      <p>The tests also found a counting bug. Each booking was counted twice, so a company with two cars could only rent out one.</p>
+      <h3>When two people want the last car</h3>
+      <p>Bookings are date ranges, and a company can own five of the same car, so a unique constraint doesn't fit here. The backend locks the car's row while it checks the dates and saves, and requests for the same car wait their turn. In a test with 50 customers booking the last car together, one gets it and 49 are refused.</p>
+      <p>Availability is checked by dates, so a car booked for next month can still be rented today.</p>
     </article>
 
     <article>
