@@ -5,24 +5,38 @@
   --purple: #5a189a;
   --ink: #1f1128;
   --paper: #fdfafd;
-  /* the accent, #c2185b, is saved for the email button */
+  --accent: #c2185b; /* only for the email button */
+  --line: #e6d9ec;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  align-items: center;
   background: var(--paper);
   color: var(--ink);
-  font: 1.25rem/1.5 "Source Sans 3", system-ui, sans-serif;
+  font: 1.125rem/1.6 "Source Sans 3", system-ui, sans-serif;
 }
 
-main { width: min(44rem, 100%); margin: 0 auto; padding: 2rem 1.5rem; }
+main { width: min(44rem, 100%); margin: 0 auto; padding: clamp(2.5rem, 9vw, 6rem) 1.5rem 4rem; }
 
-.name, h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; }
+.name, h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; }
 .name { margin: 0; color: var(--purple); }
 h1 { margin: 0.5rem 0 1rem; font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.1; }
 a { color: var(--purple); }
+
+header { font-size: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.button { padding: 0.5rem 1.25rem; border-radius: 0.5rem; background: var(--accent); color: #fff; text-decoration: none; }
+.button:hover { background: #a3134c; }
+a:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+
+article, section, footer { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 0.25rem; font-size: 1.75rem; line-height: 1.2; }
+h3 { margin: 1.5rem 0 0.25rem; font-size: 1.125rem; color: var(--purple); }
+article p, .grid p, footer p { margin: 0 0 0.75rem; }
+.meta { font-size: 1rem; color: #6a5a75; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem; margin: 1.5rem 0; }
+.grid h3 { margin-top: 0.75rem; }
+img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; border: 1px solid var(--line); border-radius: 0.5rem; }

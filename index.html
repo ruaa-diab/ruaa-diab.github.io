@@ -3,16 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ruaa Diab, backend engineer</title>
-  <meta name="description" content="Ruaa Diab builds backends that stay correct when everyone clicks at once.">
+  <title>Ruaa Diab, backend and AI engineer</title>
+  <meta name="description" content="Ruaa Diab builds backends that stay correct when everyone clicks at once, and puts ML models behind them.">
+  <meta property="og:title" content="Ruaa Diab, backend and AI engineer">
+  <meta property="og:description" content="I build backends that stay correct when everyone clicks at once.">
+  <meta property="og:url" content="https://ruaa-diab.github.io">
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <p class="name">Ruaa Diab</p>
-    <h1>I build backends that stay correct when everyone clicks at once.</h1>
-    <p>CS graduate from Birzeit, based in Ramallah. My case studies are going up here soon. Until then, my code is on <a href="https://github.com/ruaa-diab">GitHub</a>.</p>
+    <header>
+      <p class="name">Ruaa Diab</p>
+      <h1>I build backends that stay correct when everyone clicks at once.</h1>
+      <p>I work mostly in Java, Spring Boot and Python, and I'm starting to put ML models behind my services. CS graduate from Birzeit, based in Ramallah.</p>
+      <p class="links"><a class="button" href="mailto:ruaadiab2002@gmail.com">Email me</a> <a href="https://github.com/ruaa-diab">GitHub</a> <a href="https://www.linkedin.com/in/ruaa-diab-31a6b332a">LinkedIn</a></p>
+    </header>
+
+    <article>
+      <h2>Healthcare appointments</h2>
+      <p class="meta">Exalt Technologies internship, 2025. Java, Spring Boot, PostgreSQL, MongoDB. <a href="https://github.com/ruaa-diab/Smart-Healthcare-Appointment-System">Code</a></p>
+      <h3>The problem</h3>
+      <p>Exalt gave me a spec for a clinic booking platform. Patients book doctors, doctors manage their slots and records, and admins run the rest. The one part that can't go wrong is booking: if two patients get the same slot, a real person shows up for an appointment that isn't theirs.</p>
+      <h3>What I did</h3>
+      <p>I built it in Spring Boot: 42 endpoints, JWT login, and 3 roles with 20 permissions. Core data lives in PostgreSQL and medical records in MongoDB, which was part of Exalt's spec. I cached data that gets read a lot, like doctor lists, wrote JUnit and Mockito tests, and load-tested it with JMeter.</p>
+      <p>Going back over the booking code later, I saw that the double-booking check was two steps: look up the slot, then save. That's fine when one person books at a time. When two requests land at the same moment, both can see the slot as free and both get saved.</p>
+      <p>So I wrote a test that sends 50 bookings for the same doctor, date and time at once, against a real PostgreSQL. Then I added a unique constraint, so the database itself refuses the second booking.</p>
+      <h3>What came of it</h3>
+      <p>One booking gets in, and the other 49 patients get a clear "slot already taken" instead of a silent duplicate. Next time I'd write the concurrency test before the feature, not after. JMeter alone didn't catch this.</p>
+    </article>
+
+    <article>
+      <h2>Autora, a car rental platform</h2>
+      <p class="meta">Team project, 2025. Java, Spring Boot, PostgreSQL, Flutter. <a href="https://github.com/ruaa-diab/car-rental">Code</a></p>
+      <h3>The problem</h3>
+      <p>A car rental company needs more than a booking form. Customers book cars, field employees inspect them at pickup and return, managers watch revenue, and admins manage everything. And the same car can't be rented to two people for the same days.</p>
+      <h3>What I did</h3>
+      <p>A Spring Boot and PostgreSQL backend with 96 endpoints, and a 39-screen Flutter app for four kinds of users. Bookings check availability and block overlapping dates, prices are calculated automatically, a scheduled job updates booking statuses every night, and employees upload photos during inspections.</p>
+      <h3>What I'd change</h3>
+      <p>The overlap check has the same gap I found in the healthcare app: it checks, then saves. The fix is the same too, a guard in the database and a test with parallel bookings.</p>
+    </article>
+
+    <article>
+      <h2>Wearable fall detection</h2>
+      <p class="meta">Graduation project, team of three, 2025 to 2026. Python, TensorFlow, FastAPI, ESP32. <a href="https://github.com/ruaa-diab/fall-detection">Code</a></p>
+      <h3>The problem</h3>
+      <p>When someone falls and nobody is around, the time before help arrives matters. We wanted a small wearable that notices a fall on its own. A missed fall is much worse than a false alarm, so catching falls came first.</p>
+      <h3>What I did</h3>
+      <p>I took care of the AI, and worked on the backend and the device code too. The model is a CNN-BiLSTM. The device sends suspicious movements to a server, where the model decides.</p>
+      <p>On the public dataset it got 97.6% accuracy. On our own device, which has a different sensor, the same model missed almost half of the falls. So we recorded our own data and I fine-tuned the model on it.</p>
+      <h3>What came of it</h3>
+      <p>On real recordings from the device that the model had never seen, accuracy went from 71.5% to 91.5%, and the share of falls it catches went from 52% to 88%. A good score on a public dataset says little about the real device.</p>
+    </article>
+
+    <section>
+      <h2>Other work</h2>
+      <div class="grid">
+        <div>
+          <a href="https://eld-trip-planner-e3wv.vercel.app"><img src="eld-trip-planner.jpg" alt="ELD Trip Planner showing a route from Chicago to Denver with its stops" loading="lazy"></a>
+          <h3>ELD Trip Planner</h3>
+          <p>Plans truck trips under the US driving-hours rules and fills in the daily logs. Django and React, with 139 tests. <a href="https://eld-trip-planner-e3wv.vercel.app">Try it</a> or <a href="https://github.com/ruaa-diab/eld-trip-planner">see the code</a>.</p>
+        </div>
+        <div>
+          <a href="https://github.com/ruaa-diab/algorithms-java"><img src="shortest-path.png" alt="The shortest route across a US road map, from the northwest corner to Florida" loading="lazy"></a>
+          <h3>Shortest path on a US map</h3>
+          <p>Dijkstra with a hand-written heap, on 87,575 cities and 121,961 roads, in about 12 ms. <a href="https://github.com/ruaa-diab/algorithms-java">See the code</a>.</p>
+        </div>
+      </div>
+      <p><a href="https://github.com/ruaa-diab/pneumonia-xray-cnn">Pneumonia from chest X-rays</a>, made with Amal Alwahidi: a convolutional network with 94.8% accuracy and 96.8% recall on 582 test images.</p>
+    </section>
+
+    <footer>
+      <h2>Hiring a junior engineer?</h2>
+      <p>Email me at <a href="mailto:ruaadiab2002@gmail.com">ruaadiab2002@gmail.com</a> and we can set up a call.</p>
+    </footer>
   </main>
 </body>
 </html>
